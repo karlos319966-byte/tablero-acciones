@@ -2,9 +2,8 @@ import pandas as pd
 import plotly.express as px
 from dash import Dash, dcc, html
 
-# 1. Obtenemos la ruta dinámica de la carpeta donde está este archivo app.py
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-ruta = os.path.join(BASE_DIR, "afluencia.csv")
+# 1. Usamos 'r' para evitar errores con las barras de Windows
+ruta = r"C:\Users\PILARES\Documents\METROBUS\afluencia.csv"
 
 # 2. Leemos el archivo CSV con pandas para tener la tabla de datos
 metrobus = pd.read_csv(ruta)
