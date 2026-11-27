@@ -3,7 +3,7 @@ import plotly.express as px
 from dash import Dash, dcc, html
 
 # 1. Usamos 'r' para evitar errores con las barras de Windows
-ruta = r"C:\Users\fco04\Documents\metrobus\afluencia.csv"
+ruta = r"C:\Users\PILARES\Documents\METROBUS\afluencia.csv"
 
 # 2. Leemos el archivo CSV con pandas para tener la tabla de datos
 metrobus = pd.read_csv(ruta)
