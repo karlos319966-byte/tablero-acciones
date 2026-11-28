@@ -18,7 +18,7 @@ server = app.server
 
 app.layout = html.Div([
     html.H1("afluencia vs Líneas del metrobus"),
-    dcc.Dropdown(options=list(lineas.keys()), value="Linea 1", clearable=False, id="menu_linea"),
+    dcc.Dropdown(options=list(linea.keys()), value="Linea 1", clearable=False, id="menu_linea"),
     dcc.Graph(id="grafica"),
 ])
 
