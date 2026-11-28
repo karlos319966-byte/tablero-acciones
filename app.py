@@ -17,9 +17,19 @@ app = Dash(__name__)
 server = app.server
 
 app.layout = html.Div([
-    html.H1("Afluencia vs linea del metrobus"),
-    dcc.Graph(figure=fig),
+    html.H1("afluencia vs Líneas del metrobus"),
+    dcc.Dropdown(options=list(lineas.keys()), value="Linea 1", clearable=False, id="menu_linea"),
+    dcc.Graph(id="grafica"),
 ])
+
+# El callback: cuando cambie el valor del menú, vuelve a dibujar la gráfica
+@app.callback(
+    Output("grafica", "figure"),          # lo que se actualiza
+    Input("menu_linea", "value"),      # lo que la persona mueve
+)
+def actualizar(linea):                 # recibe el valor del menú
+    return px.bar(x=linea, y=["afluencia"],
+                  labels={"x": "linea", "y": "afluencia"}, title=f"Lineas {linea}")
 
 if __name__ == "__main__":
     app.run(debug=True)
